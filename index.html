@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Probador de Talles Baesics</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>body{font-family:Montserrat,sans-serif;background:#fff;color:#111;text-align:center;padding:20px}.container{max-width:500px;margin:auto;background:#fff;padding:30px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.08)}select,input,button{padding:10px;margin:10px;border-radius:8px;font-size:16px}button{background:#000;color:#fff;border:none}.resultado{margin-top:25px;font-size:22px;font-weight:bold}button{cursor:pointer;transition:transform .25s ease,opacity .25s ease}button:hover{transform:translateY(-2px) scale(1.03)}select,input{transition:transform .2s ease,box-shadow .2s ease}select:focus,input:focus{transform:scale(1.02);box-shadow:0 0 0 4px rgba(0,0,0,.08);outline:none}.container{animation:fadeUp .8s ease}@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}.resultado{opacity:0;transform:translateY(10px);transition:all .45s ease}.resultado.show{opacity:1;transform:translateY(0)}</style>
+</head>
+<body>
+<div class="container">
+<img src="logo.png" alt="Baesics Logo" style="width:140px;margin-bottom:20px;">
+<h1>Probador de Talles Baesics</h1>
+<select id="prenda">
+<option value="compression">Compression Tee</option>
+<option value="compression">Compression Tank</option>
+<option value="compression">Compression Quarter-Zip</option>
+<option value="compression">Compression Long Sleeve</option>
+<option value="boxy">Boxy Mesh</option>
+<option value="boxy">Boxy Mesh V2</option>
+<option value="boxy">Boxy Algodón</option>
+<option value="boxy">Boxy Long Sleeve</option>
+<option value="waffle">Waffle</option>
+<option value="hoodie">Hoodie Liviano</option>
+<option value="hoodie">Hoodie</option>
+<option value="trackvneck">Track V-Neck</option>
+<option value="trackquarter">Track Quarter-Zip</option>
+<option value="trackpants">Track Pants</option>
+<option value="trackpants">Trackpant V2</option>
+<option value="bottom">Joggers</option>
+<option value="bottom">Jogging Liviano</option>
+<option value="bottom">Track Short</option>
+<option value="bottom">Mesh Short</option>
+<option value="slimfit">Slim Fit</option>
+<option value="aesthetic">Morley Tank</option>
+<option value="aesthetic">Stringer</option>
+</select><br>
+<input type="number" id="altura" placeholder="Altura en cm">
+<input type="number" id="peso" placeholder="Peso en kg"><br>
+<select id="fit"><option value="base">Fit Ajustado / Regular</option><option value="plus">Más Holgado / Oversize</option></select><br>
+<button onclick="calcularTalle()">Calcular Talle</button>
+<div class="resultado" id="resultado"></div>
+</div>
+<script>
+function calcularNivelAltura(a){if(a<170)return 1;if(a<180)return 2;if(a<185)return 3;return 4;}
+function calcularNivelPeso(p){if(p<65)return 1;if(p<75)return 2;if(p<85)return 3;return 4;}
+function calcularTalle(){const prenda=document.getElementById('prenda').value;const altura=+document.getElementById('altura').value;const peso=+document.getElementById('peso').value;const fit=document.getElementById('fit').value;const r=document.getElementById('resultado');if(!altura||!peso){r.innerText='Ingresá altura y peso válidos.';return;}let nA=calcularNivelAltura(altura),nP=calcularNivelPeso(peso),dif=nP-nA,aj=0;if(dif>=2)aj=1;if(dif>=3)aj=2;if(dif===-2)aj=-1;if(dif<=-3)aj=-2;let n=nA+aj;if(n<1)n=1;if(n>4)n=4;if(fit==='plus'&&n<4)n++;if(prenda==='compression'){r.innerText='Tu talle ideal es: '+n;r.classList.remove('show');setTimeout(()=>r.classList.add('show'),10);return;}const sinS=['hoodie','trackvneck','trackquarter','trackpants','waffle'];if(sinS.includes(prenda)&&n===1)n=2;const mapa={1:'S',2:'M',3:'L',4:'XL'};r.innerText='Tu talle ideal es: '+mapa[n];r.classList.remove('show');setTimeout(()=>r.classList.add('show'),10);}
+</script>
+</body>
+</html>
